@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Republic of Concrete — Jade Crown Estate, 1997</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛</text></svg>">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="wrap">
+ <canvas id="game" width="1280" height="720"></canvas>
+ <div id="hud" class="hidden">
+   <div class="pill" id="hud-day">Day 1/14</div>
+   <div class="pill" id="hud-money">💵 600 TD</div>
+   <div class="pill" id="hud-rep">🏛 Legitimacy 60</div>
+   <div class="pill" id="hud-clock">☺ Mood 62</div>
+   <div class="pill" id="hud-pop">👥 8,472</div>
+   <div class="pill grow"><span id="hud-goal">Hold the republic together for 14 days</span><div id="goalbar"><div id="goalfill"></div></div></div>
+   <button class="pill btn" id="btn-pause" title="Pause (P)">⏸</button>
+   <button class="pill btn" id="btn-mute" title="Mute (M)">🔊</button>
+ </div>
+ <div id="toast" class="hidden"></div>
+
+ <section id="screen-title" class="screen">
+   <div class="panel title-panel">
+     <div class="kicker">JADE CROWN ESTATE · HONG KONG · 1997 · POP. 8,472</div>
+     <h1>REPUBLIC<br><span>OF CONCRETE</span></h1>
+     <p class="quote">"My father built this building. My mother died in it.
+     I spent my life repairing it. And now, they want me to govern it."
+     <span>— Victor Lau, Day Zero</span></p>
+     <p class="tag">Abandoned by the city, 48 floors declare themselves an
+     independent republic. You are <b>Lu Shan</b>, the maintenance technician
+     from the cheapest unit in the building, dragged into governing it.
+     Every district is a political territory. The lift is a supply line.
+     The water pipe is power.</p>
+     <button class="big" id="btn-play">▶ &nbsp;DECLARE THE REPUBLIC</button>
+     <button class="ghost" id="btn-how">How to govern</button>
+     <button class="ghost hidden" id="btn-continue">Continue saved republic</button>
+     <p class="foot">Mouse + keyboard · Keys 1–9,0 districts · Q/A W/S E/D allocate · Space fair share · Enter end day</p>
+   </div>
+ </section>
+
+ <section id="screen-how" class="screen hidden"><div class="panel wide">
+   <h2>How to govern</h2>
+   <div class="cols">
+     <div><h3>🏛 The loop</h3><p>Each morning the districts produce <b>Water, Food and Power</b>.
+     Click a district (or press <b>1–9, 0</b>) and allocate with + / − or
+     <b>Q/A</b> water, <b>W/S</b> food, <b>E/D</b> power. <b>Space</b> shares fairly.
+     Buy more in the Bazaar — prices move daily, paid in <b>Tower Dollars</b>.</p></div>
+     <div><h3>🗼 Vertical politics</h3><p>Water flows from the roof tank and the
+     Underground pumps. If the <b>Brotherhood of Pipes</b> strikes, upper floors
+     go dry. If the <b>Bazaar</b> strikes, food stops building-wide. A dead
+     <b>lift</b> strands the top floors. Broken infrastructure <b>looks broken</b> —
+     repair it from Lu Shan's desk. A district pushed too far will
+     <b>declare independence from the republic</b>.</p></div>
+     <div><h3>🗳 Factions &amp; endings</h3><p>Eight factions, none wholly good or evil.
+     Elections on days 4, 8 and 12; keep your promises. After 14 days your
+     choices decide one of <b>nine endings</b> — from The Vertical Utopia to
+     The Iron Concrete, The Broken Floors, or Lu Shan walking away as
+     The Ordinary Man.</p>
+     <p>♥ delighted · ☺ happy · 😐 waiting · ⌛ impatient · 💢 annoyed · 😡 furious · 😢 despairing</p></div>
+   </div>
+   <button class="big" id="btn-how-back">Back</button>
+ </div></section>
+
+ <section id="screen-event" class="screen hidden"><div class="panel">
+   <div class="kicker" id="event-kicker">EVENING</div><h2 id="event-title"></h2>
+   <p id="event-desc" class="tag"></p><div id="event-choices"></div>
+ </div></section>
+
+ <section id="screen-end" class="screen hidden"><div class="panel">
+   <div class="kicker" id="end-kicker">DAY 14</div><h2 id="end-title"></h2>
+   <p id="end-desc"></p><p id="end-stats" class="stats"></p>
+   <button class="big" id="btn-again">Declare again</button>
+ </div></section>
+
+ <section id="screen-pause" class="screen hidden"><div class="panel">
+   <h2>Paused</h2><p>The tower holds its breath…</p>
+   <button class="big" id="btn-resume">Resume</button>
+   <button class="ghost" id="btn-restart">Restart republic</button>
+ </div></section>
+</div>
+<script src="game.js"></script>
+</body></html>
